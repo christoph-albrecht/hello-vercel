@@ -1,15 +1,21 @@
 'use client'; // This directive is necessary for using React hooks like useState
 
-import { useState } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
+
+type Todo = {
+  id: number;
+  text: string;
+  completed: boolean;
+};
 
 export default function Home() {
   // State to hold the list of todos
-  const [todos, setTodos] = useState([]);
+  const [todos, setTodos] = useState<Todo[]>([]);
   // State to hold the current input value
   const [inputValue, setInputValue] = useState('');
 
   // Action 1: Add a todo
-  const addTodo = (e) => {
+  const addTodo = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!inputValue.trim()) return; // Prevent empty todos
 
@@ -24,7 +30,7 @@ export default function Home() {
   };
 
   // Action 2: Mark a todo as complete
-  const toggleTodo = (id) => {
+  const toggleTodo = (id: number) => {
     setTodos(
       todos.map((todo) =>
         todo.id === id ? { ...todo, completed: !todo.completed } : todo
@@ -46,7 +52,9 @@ export default function Home() {
             className="flex-1 p-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
             placeholder="Add a new task..."
             value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              setInputValue(e.target.value)
+            }
           />
           <button
             type="submit"
@@ -90,4 +98,3 @@ export default function Home() {
     </main>
   );
 }
-
